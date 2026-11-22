@@ -373,10 +373,6 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(
 
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("foot --app-id=scratchpad_notes -w 900x900 nvim ~/.cache/todoscratch/$(date +%Y-%m-%d).md"))
 
-
-
--- hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("foot -a scratchpad_notes sh -c 'mkdir -p ~/.cache/todoscratch && nvim ~/.cache/todoscratch/$(date +%Y-%m-%d).md'"))
-
 hl.bind(mainMod .. " + Y", toggle_tablet_profile);
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(terminal .. " -e ~/.config/hypr/scripts/open_rnote.sh"))
 -- hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(terminal .. " -e " .. fileManager .. " ~/uni/rnote/"))
