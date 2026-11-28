@@ -374,7 +374,10 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("foot --app-id=scratchpad_notes -w 900x900 nvim ~/.cache/todoscratch/$(date +%Y-%m-%d).md"))
 
 hl.bind(mainMod .. " + Y", toggle_tablet_profile);
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(terminal .. " -e ~/.config/hypr/scripts/open_rnote.sh"))
+
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("mathcanvas"));
+
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(terminal .. " -e ~/.config/hypr/scripts/open_mathcanvas.sh"))
 -- hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(terminal .. " -e " .. fileManager .. " ~/uni/rnote/"))
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
