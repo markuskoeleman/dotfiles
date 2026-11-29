@@ -1,76 +1,128 @@
 ---@brief
 ---
 --- https://github.com/Myriad-Dreamin/tinymist
---- An integrated language service for Typst [taɪpst]. You can also call it "微霭" [wēi ǎi] in Chinese.
+--- An integrated language service for Typst.
 ---
---- Currently some of Tinymist's workspace commands are supported, namely:
---- `LspTinymistExportSvg`, `LspTinymistExportPng`, `LspTinymistExportPdf`,
---- `LspTinymistExportMarkdown`, `LspTinymistExportText`, `LspTinymistExportQuery`,
---- `LspTinymistExportAnsiHighlight`, `LspTinymistGetServerInfo`,
---- `LspTinymistGetDocumentTrace`, `LspTinymistGetWorkspaceLabels`,
---- `LspTinymistGetDocumentMetrics`, and `LspTinymistPinMain`.
+--- Supported workspace commands:
+--- LspTinymistExportSvg, LspTinymistExportPng,
+--- LspTinymistExportPdf, LspTinymistExportHtml,
+--- LspTinymistExportMarkdown, LspTinymistExportText,
+--- LspTinymistExportQuery, LspTinymistExportAnsiHighlight,
+--- LspTinymistGetServerInfo, LspTinymistGetDocumentTrace,
+--- LspTinymistGetWorkspaceLabels, LspTinymistGetDocumentMetrics,
+--- LspTinymistPinMain
 
----@param command_name string
----@param client vim.lsp.Client
----@param bufnr integer
----@return fun():nil run_tinymist_command, string cmd_name, string cmd_desc
+local commands = {
+	"tinymist.exportSvg",
+	"tinymist.exportPng",
+	"tinymist.exportPdf",
+	"tinymist.exportHtml",
+	"tinymist.exportMarkdown",
+	"tinymist.exportText",
+	"tinymist.exportQuery",
+	"tinymist.exportAnsiHighlight",
+	"tinymist.getServerInfo",
+	"tinymist.getDocumentTrace",
+	"tinymist.getWorkspaceLabels",
+	"tinymist.getDocumentMetrics",
+	"tinymist.pinMain",
+}
+
 local function create_tinymist_command(command_name, client, bufnr)
-	local export_type = command_name:match 'tinymist%.export(%w+)'
-	local info_type = command_name:match 'tinymist%.(%w+)'
-	local cmd_display = export_type or info_type:gsub('^get', 'Get'):gsub('^pin', 'Pin')
-	---@return nil
-	local function run_tinymist_command()
-		local arguments = { vim.api.nvim_buf_get_name(bufnr) }
-		local title_str = export_type and ('Export ' .. cmd_display) or cmd_display
-		---@type lsp.Handler
-		local function handler(err, res)
-			if err then
-				return vim.notify(err.code .. ': ' .. err.message, vim.log.levels.ERROR)
-			end
-			vim.notify(vim.inspect(res), vim.log.levels.INFO)
-		end
-		return client:exec_cmd({
-			title = title_str,
+	local operation, subject =
+		command_name:match("^tinymist%.([a-z]+)(%u.*)$")
+
+	assert(operation and subject, "Invalid Tinymist command: " .. command_name)
+
+	local action = ({
+		export = "Export",
+		get = "Get",
+		pin = "Pin",
+	})[operation]
+
+	assert(action, "Unknown Tinymist command: " .. command_name)
+
+	local display = subject:gsub("(%l)(%u)", "%1 %2")
+	local title = action .. " " .. display
+	local cmd_name = "Tinymist" .. action .. subject
+
+	local function run()
+		client:exec_cmd({
+			title = title,
 			command = command_name,
-			arguments = arguments,
-		}, { bufnr = bufnr }, handler)
+			arguments = {
+				vim.api.nvim_buf_get_name(bufnr),
+			},
+		}, { bufnr = bufnr }, function(err, result)
+			if err then
+				vim.notify(
+					"Tinymist: " .. (err.message or vim.inspect(err)),
+					vim.log.levels.ERROR
+				)
+				return
+			end
+
+			if result ~= nil then
+				vim.notify(vim.inspect(result), vim.log.levels.INFO)
+			end
+		end)
 	end
-	-- Construct a readable command name/desc
-	local cmd_name = export_type and ('TinymistExport' .. cmd_display) or ('Tinymist' .. cmd_display) ---@type string
-	local cmd_desc = export_type and ('Export to ' .. cmd_display) or ('Get ' .. cmd_display) ---@type string
-	return run_tinymist_command, cmd_name, cmd_desc
+
+	return run, cmd_name, title
 end
 
 ---@type vim.lsp.Config
 return {
-	cmd = { 'tinymist' },
-	filetypes = { 'typst' },
-	root_markers = { '.git' },
-	on_attach = function(client, bufnr)
-		for _, command in ipairs {
-			'tinymist.exportSvg',
-			'tinymist.exportPng',
-			'tinymist.exportPdf',
-			'tinymist.exportHtml',
-			'tinymist.exportMarkdown',
-			'tinymist.exportText',
-			'tinymist.exportQuery',
-			'tinymist.exportAnsiHighlight',
-			'tinymist.getServerInfo',
-			'tinymist.getDocumentTrace',
-			'tinymist.getWorkspaceLabels',
-			'tinymist.getDocumentMetrics',
-			'tinymist.pinMain',
-		} do
-			local cmd_func, cmd_name, cmd_desc = create_tinymist_command(command, client, bufnr)
-			vim.api.nvim_buf_create_user_command(bufnr, 'Lsp' .. cmd_name, cmd_func, { nargs = 0, desc = cmd_desc })
-		end
-	end,
+	cmd = { "tinymist" },
+	filetypes = { "typst" },
+	root_markers = { ".git" },
 
-	-- custom
+	-- Persistent background preview server.
+	init_options = {
+		preview = {
+			background = {
+				enabled = true,
+			},
+		},
+	},
+
+	-- Server configuration.
 	settings = {
-		formatterMode = "typstyle", -- enables formatting
+		-- Formatting.
+		formatterMode = "typstyle",
 		formatterPrintWidth = 100,
 		formatterProseWrap = true,
+
+		-- PDF export.
+		exportPdf = "onSave",
+		outputPath = "$dir/$dir-$name",
+
+		-- Background preview.
+		preview = {
+			background = {
+				args = {
+					"--data-plane-host=127.0.0.1:23635",
+					"--invert-colors=never",
+				},
+			},
+		},
 	},
+
+	on_attach = function(client, bufnr)
+		for _, command in ipairs(commands) do
+			local fn, name, desc =
+				create_tinymist_command(command, client, bufnr)
+
+			vim.api.nvim_buf_create_user_command(
+				bufnr,
+				"Lsp" .. name,
+				fn,
+				{
+					nargs = 0,
+					desc = desc,
+					force = true,
+				}
+			)
+		end
+	end,
 }

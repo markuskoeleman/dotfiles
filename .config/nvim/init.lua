@@ -38,8 +38,12 @@ map({ "n", "v", "x" }, "<leader>y", '"+y')
 map({ "n", "v", "x" }, "<leader>p", '"+p')
 
 -- quickfix
-map("n", "<M-j>", "<cmd>cnext<CR>")
-map("n", "<M-k>", "<cmd>cprev<CR>")
+-- map("n", "<M-j>", "<cmd>cnext<CR>")
+-- map("n", "<M-k>", "<cmd>cprev<CR>")
+vim.keymap.set("n", "<C-j>", "<cmd>cnext<CR>zz")
+vim.keymap.set("n", "<C-k>", "<cmd>cprev<CR>zz")
+vim.keymap.set("n", "<leader>j", "<cmd>lnext<CR>zz")
+vim.keymap.set("n", "<leader>k", "<cmd>lprev<CR>zz")
 
 -- Clear highlights on search when pressing <Esc> in normal mode
 map("n", "<Esc>", "<cmd>nohlsearch<CR>")
@@ -54,9 +58,13 @@ for i = 1, 9 do
 	map({ "n" }, "<leader>" .. i, "<cmd>tabnext " .. i .. "<CR>")
 end
 
+-- easier time navigating menus
+map("i", "<C-j>", "<Down>", { desc = "Next completion item" })
+map("i", "<C-k>", "<Up>", { desc = "Previous completion item" })
+
 -- Custom plugins
 local jump = require("jump")
-local typstterm = require("typst_terminal")
+local term = require("terminal")
 local todo = require("todos")
 
 vim.pack.add({
@@ -64,10 +72,15 @@ vim.pack.add({
 	{ src = "https://github.com/Julian/lean.nvim" },
 })
 require("mini.icons").setup()
-require("mini.pick").setup()
 require("mini.ai").setup()
 require('mini.extra').setup()
 require("mini.surround").setup()
+require("mini.pick").setup({
+	mappings = {
+		move_down = "<C-j>",
+		move_up = "<C-k>",
+	},
+})
 require("mini.files").setup({
 	mappings = {
 		go_in_plus = "<CR>"
@@ -80,7 +93,6 @@ vim.lsp.enable({
 	"rust_analyzer",
 	"pyright",
 	"tinymist",
-	"gdscript",
 	"zls",
 })
 vim.diagnostic.config({
@@ -137,9 +149,8 @@ map("n", "<leader>tp", function()
 	end
 end, { desc = "Typst Preview" })
 
-map({ "n", "x", "o" }, "f", jump.start, {
-    desc = "Jump to text",
-})
+map({ "n", "x" }, "f", jump.start, { desc = "Jump to text", })
+map("o", "r", jump.remote, { desc = "remote jump action"})
 
 -- lsp
 map("n", "<leader>q", vim.diagnostic.setqflist)
@@ -173,9 +184,32 @@ end)
 
 map("n", "<leader>e", require("mini.files").open)
 
-map({ "n", "t" }, "<C-;>", typstterm.toggle_term)
-map("n", "<leader>tw", typstterm.typst_watch_file)
-map("n", "<leader>to", typstterm.typst_open_file)
+map({ "n", "t" }, "<C-;>", term.toggle_term)
+
+map("n", "<leader>to", function()
+	local filepath = vim.api.nvim_buf_get_name(0)
+	local filename = vim.fs.basename(filepath)
+	local dir = vim.fs.dirname(filepath)
+	local dirname = vim.fs.basename(dir)
+	local output = dir .. '/' .. dirname .. '-' .. string.gsub(filename, ".typ", ".pdf")
+
+	if not string.find(filename, ".typ") then
+		print("Failed to open file, File is not a typst file")
+		return
+	end
+	vim.ui.open(output)
+end)
+
+map("n", "<C-p>", function()
+    vim.fn.jobstart({
+        "chromium",
+        "--app=http://127.0.0.1:23635",
+    }, {
+        detach = true,
+        stdout = "null",
+        stderr = "null",
+    })
+end, { desc = "Open Typst preview" })
 
 map("n", "<leader>c", todo.carry_tasks, {
 	desc = "Carry unfinished tasks to today",

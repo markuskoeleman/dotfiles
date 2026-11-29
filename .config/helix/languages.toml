@@ -1,9 +1,6 @@
-[language-server.tinymist]
-command = "tinymist"
-
 [language-server.tinymist.config]
 exportPdf = "onSave"
 outputPath = "$dir/$dir-$name"
+
 preview.background.enabled = true
-# preview.background.args = ["--data-plane-host=127.0.0.1:23635", "--invert-colors=never", "--open"]
 preview.background.args = ["--data-plane-host=127.0.0.1:23635", "--invert-colors=never"]

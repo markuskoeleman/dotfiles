@@ -14,4 +14,9 @@ display-messages = true
 insert = "bar"
 
 [keys.normal]
-C-p = ":sh firefox --kiosk http://127.0.0.1:23635 >/dev/null 2>&1 &"
+C-p = ":sh chromium --app=http://127.0.0.1:23635 >/dev/null 2>&1 &"
+
+[keys.normal.space]
+# I prefer this behaviour
+f = "file_picker_in_current_directory"
+F = "file_picker"
