@@ -42,8 +42,8 @@ map({ "n", "v", "x" }, "<leader>p", '"+p')
 -- map("n", "<M-k>", "<cmd>cprev<CR>")
 vim.keymap.set("n", "<C-j>", "<cmd>cnext<CR>zz")
 vim.keymap.set("n", "<C-k>", "<cmd>cprev<CR>zz")
-vim.keymap.set("n", "<leader>j", "<cmd>lnext<CR>zz")
-vim.keymap.set("n", "<leader>k", "<cmd>lprev<CR>zz")
+vim.keymap.set("n", "<M-j>", "<cmd>lnext<CR>zz")
+vim.keymap.set("n", "<M-k>", "<cmd>lprev<CR>zz")
 
 -- Clear highlights on search when pressing <Esc> in normal mode
 map("n", "<Esc>", "<cmd>nohlsearch<CR>")

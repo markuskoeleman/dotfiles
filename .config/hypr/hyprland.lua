@@ -58,7 +58,7 @@ end, { locked = true })
 ---------------------
 
 -- Set programs that you use
-local terminal    = "foot"
+local terminal    = "footclient"
 local fileManager = "yazi"
 local menu        = "fuzzel"
 local browser     = "firefox"
@@ -74,6 +74,7 @@ local browser     = "firefox"
 --
 hl.on("hyprland.start", function()
 	hl.exec_cmd("waybar & hyprpaper & hyprsunset")
+	hl.exec_cmd("foot --server")
 end)
 
 
@@ -371,7 +372,7 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(
     'foot --app-id=study_timer -w 900x900 python3 "$HOME/.local/bin/scripts/study.py"'
 ))
 
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("foot --app-id=scratchpad_notes -w 900x900 nvim ~/.cache/todoscratch/$(date +%Y-%m-%d).md"))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal .. " --app-id=scratchpad_notes -w 900x900 nvim ~/.cache/todoscratch/$(date +%Y-%m-%d).md"))
 
 hl.bind(mainMod .. " + Y", toggle_tablet_profile);
 

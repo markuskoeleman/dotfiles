@@ -1,4 +1,4 @@
-local palette = {
+local dark_palette = {
 	-- Base Canvas & Surfaces
 	bg_default     = "#0D1117",
 	bg_muted       = "#161B22",
@@ -29,6 +29,11 @@ local palette = {
 	diff_delete_bg = "#221213",
 	diff_text_bg   = "#1F3A22",
 
+	-- search
+	search_fg      = "#0D1117",
+	search_bg      = "#D29922",
+	incsearch_bg   = "#FFA657",
+
 	-- Syntax Highlighting
 	syntax         = {
 		keyword       = "#FF7B72",
@@ -52,11 +57,76 @@ local palette = {
 	},
 }
 
+local light_palette = {
+	-- Base Canvas & Surfaces
+	bg_default     = "#F6F8FA",
+	bg_muted       = "#FFFFFF",
+	bg_inset       = "#EFF2F5",
+	bg_subtle      = "#EAEEF2",
+	bg_visual      = "#C8DDF5",
+
+	-- Borders & Separators
+	border_default = "#9AA4AE",
+	border_subtle  = "#D0D7DE",
+
+	-- Text & UI Elements
+	fg_default     = "#1F2328",
+	fg_muted       = "#4B5563",
+	fg_subtle      = "#59636E",
+	fg_accent      = "#0550AE",
+
+	-- Status & UI Feedback
+	success        = "#116329",
+	warning        = "#825000",
+	danger         = "#B4232F",
+	info           = "#0550AE",
+	purple         = "#6F42C1",
+
+	-- Diff & Git Overlay
+	diff_add_bg    = "#EAF6EC",
+	diff_change_bg = "#FFF8C5",
+	diff_delete_bg = "#FFEBE9",
+	diff_text_bg   = "#B6E3C6",
+
+	-- Search
+	search_fg      = "#1F2328",
+	search_bg      = "#F2CC60",
+	incsearch_bg   = "#FFB86C",
+
+	-- Syntax Highlighting
+	syntax         = {
+		keyword       = "#B4232F",
+		operator      = "#B4232F",
+		conditional   = "#B4232F",
+		constant      = "#034A9B",
+		number        = "#034A9B",
+		string        = "#0A3069",
+		string_escape = "#034A9B",
+		func_def      = "#6F42C1",
+		func_call     = "#034A9B",
+		property      = "#6F42C1",
+		builtin       = "#034A9B",
+		variable      = "#1F2328",
+		parameter     = "#953800",
+		type          = "#1F2328",
+		comment       = "#57616B",
+		tag           = "#0F5A2A",
+		attribute     = "#034A9B",
+		delimiter     = "#1F2328",
+	},
+}
+
+vim.o.termguicolors = true
+
+local palette = vim.o.background == "light"
+	and light_palette
+	or dark_palette
+
 vim.cmd("highlight clear")
 if vim.fn.exists("syntax_on") == 1 then
 	vim.cmd("syntax reset")
 end
-vim.o.termguicolors = true
+
 
 local hl = vim.api.nvim_set_hl
 local function set(groups)
@@ -153,9 +223,9 @@ set({
 
 -- Search
 set({
-	Search    = { fg = palette.bg_default, bg = palette.warning },
-	IncSearch = { fg = palette.bg_default, bg = palette.syntax.parameter },
-	CurSearch = { fg = palette.bg_default, bg = palette.syntax.parameter },
+	Search    = { fg = palette.search_fg, bg = palette.search_bg },
+	IncSearch = { fg = palette.search_fg, bg = palette.incsearch_bg },
+	CurSearch = { fg = palette.search_fg, bg = palette.incsearch_bg },
 })
 
 -- Completion menu
@@ -189,5 +259,5 @@ set({
 
 -- potentially keeping this highlight a variable only when it is defined
 hl(0, "@lsp.typemod.variable.definition", {
-    fg = palette.syntax.func_def
+	fg = palette.syntax.func_def
 })
