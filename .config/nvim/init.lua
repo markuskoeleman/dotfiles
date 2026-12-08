@@ -38,8 +38,6 @@ map({ "n", "v", "x" }, "<leader>y", '"+y')
 map({ "n", "v", "x" }, "<leader>p", '"+p')
 
 -- quickfix
--- map("n", "<M-j>", "<cmd>cnext<CR>")
--- map("n", "<M-k>", "<cmd>cprev<CR>")
 vim.keymap.set("n", "<C-j>", "<cmd>cnext<CR>zz")
 vim.keymap.set("n", "<C-k>", "<cmd>cprev<CR>zz")
 vim.keymap.set("n", "<M-j>", "<cmd>lnext<CR>zz")
@@ -135,19 +133,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 map('n', 'gd', vim.lsp.buf.definition, { desc = "LSP Goto Definition" })
-
--- tinymist live preview
-map("n", "<leader>tp", function()
-	local clients = vim.lsp.get_clients({ name = "tinymist" })
-	if #clients > 0 then
-		clients[1]:exec_cmd({
-			command = "tinymist.startDefaultPreview",
-			title = "Tinymist Preview",
-		})
-	else
-		print("Tinymist not active")
-	end
-end, { desc = "Typst Preview" })
 
 map({ "n", "x" }, "f", jump.start, { desc = "Jump to text", })
 map("o", "r", jump.remote, { desc = "remote jump action"})

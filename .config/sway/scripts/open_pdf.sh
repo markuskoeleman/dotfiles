@@ -14,4 +14,5 @@ if [[ -z $selected ]]; then
     exit 1
 fi
 
-lektra "$selected"
+minipdf "$selected" --bold --invert
+

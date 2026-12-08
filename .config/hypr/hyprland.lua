@@ -71,10 +71,15 @@ local browser     = "firefox"
 
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
---
+
+local laptop_wallpaper = "/home/markus/res/wallpapers/snowy-mountain-sunset-1920x1080.png"
+local monitor_wallpaper = "/home/markus/res/wallpapers/moon-atmosphere-3440x1440.png"
+
+
 hl.on("hyprland.start", function()
-	hl.exec_cmd("waybar & hyprpaper & hyprsunset")
+	hl.exec_cmd("swaybg -o eDP-1 -i " .. laptop_wallpaper .. " -m fill -o DP-1 -i " .. monitor_wallpaper .. " -m fill")
 	hl.exec_cmd("foot --server")
+	hl.exec_cmd("hyprsunset")
 end)
 
 
@@ -118,7 +123,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.config({
 	general = {
 		gaps_in          = 3,
-		gaps_out         = 5,
+		gaps_out         = 0,
 
 		border_size      = 2,
 
@@ -137,7 +142,7 @@ hl.config({
 	},
 
 	decoration = {
-		rounding         = 10,
+		rounding         = 0,
 		rounding_power   = 2,
 
 		-- Change transparency of focused and unfocused windows
@@ -251,7 +256,7 @@ hl.device({
 hl.device({
 	name = "hanvon-ugee-deco-lw-pen",
 	active_area_size = { 254, 142.875 }, -- Spans full width; scales height down to perfect 16:9
-	active_area_position = { 0, 4.76 }  -- Vertically centers the active area on your 152
+	active_area_position = { 0, 4.76 } -- Vertically centers the active area on your 152
 })
 
 local TABLET = "hanvon-ugee-deco-lw-pen"
@@ -354,25 +359,29 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- --- Scratchpad Window Rule ---
 hl.window_rule({
-  match = { class = "scratchpad_notes" },
-  float = true,
-  size = { 900, 900 },
-  center = true,
+	match = { class = "scratchpad_notes" },
+	float = true,
+	size = { 900, 900 },
+	center = true,
 })
 
 hl.window_rule({
-    name = "study-timer-float",
-    match = { class = "^study_timer$" },
-    float = true,
-    center = true,
-    size = { 900, 900 },
+	name = "study-timer-float",
+	match = { class = "^study_timer$" },
+	float = true,
+	center = true,
+	size = { 900, 900 },
 })
 
+
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("~/.config/hypr/scripts/status-notification.sh"))
+
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(
-    'foot --app-id=study_timer -w 900x900 python3 "$HOME/.local/bin/scripts/study.py"'
+	terminal .. ' --app-id=study_timer -w 900x900 python3 "$HOME/.local/bin/scripts/study.py"'
 ))
 
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal .. " --app-id=scratchpad_notes -w 900x900 nvim ~/.cache/todoscratch/$(date +%Y-%m-%d).md"))
+hl.bind(mainMod .. " + T",
+	hl.dsp.exec_cmd(terminal .. " --app-id=scratchpad_notes -w 900x900 nvim ~/.cache/todoscratch/$(date +%Y-%m-%d).md"))
 
 hl.bind(mainMod .. " + Y", toggle_tablet_profile);
 
@@ -384,8 +393,8 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(terminal .. " -e ~/.config/hypr/scrip
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
--- hl.bind(mainMod .. " + M",
--- 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + SHIFT + Q",
+	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(terminal .. " -e " .. fileManager))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))

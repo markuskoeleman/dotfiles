@@ -1,0 +1,167 @@
+# Minimal Sway configuration migrated from Hyprland.
+set $mod Mod4
+set $term footclient
+set $menu fuzzel
+set $scripts ~/.config/sway/scripts
+
+# Outputs: preferred mode is the default. Sway places unpositioned outputs automatically.
+output * scale 1
+output eDP-1 bg ~/res/wallpapers/snowy-mountain-sunset-1920x1080.png fill
+output DP-1 bg ~/res/wallpapers/moon-atmosphere-3440x1440.png fill
+# Uncomment/adapt explicit positions if auto placement differs from Hyprland:
+# output eDP-1 pos 0 0
+# output DP-1 pos 1920 0
+bindswitch --locked --reload lid:on output eDP-1 disable
+bindswitch --locked --reload lid:off output eDP-1 enable
+# Account for a lid that is already closed when Sway starts.
+exec $scripts/lid-init.sh
+
+# Session startup. Waybar is deliberately not started automatically.
+include /etc/sway/config.d/*
+exec foot --server
+exec_always $scripts/tablet-profile.sh init
+
+# Optional night light; set your own schedule first (see man wlsunset).
+exec wlsunset -s 22:00 -S 07:00 -t 2000
+
+# Appearance: no title bars, effects, or animations.
+default_border pixel 2
+default_floating_border pixel 2
+gaps inner 3
+# Cancel the inner gap at the screen edge.
+gaps outer -3
+smart_borders on
+smart_gaps on
+# Solid cyan replaces the Hyprland gradient. Green indicates the next split edge.
+client.focused          #33ccffee #33ccffee #ffffff #00ff99ee #33ccffee
+client.focused_inactive #595959aa #595959aa #ffffff #595959aa #595959aa
+client.unfocused        #595959aa #595959aa #ffffff #595959aa #595959aa
+
+# Native manual tiling, without tabbed/stacking bindings or autotiling.
+workspace_layout default
+default_orientation auto
+focus_follows_mouse yes
+mouse_warping none
+floating_modifier $mod normal
+
+# might be interesting
+# bar {
+#     mode hide
+#     modifier Mod4
+#     position bottom
+# }
+
+# Input
+input type:keyboard {
+    xkb_layout us
+    xkb_options compose:ralt
+}
+input type:touchpad {
+    natural_scroll disabled
+    pointer_accel 0
+	tap enabled
+	click_method clickfinger
+}
+input type:pointer pointer_accel 0
+# 'default' stands for the system default XCursor theme.
+seat seat0 xcursor_theme default 24
+# For automatic cropping even on hotplug, uncomment after replacing identifiers
+# using swaymsg -t get_inputs (the helper also crops connected tablets on demand).
+# input "VENDOR:PRODUCT:DEVICE_NAME" map_from_region 0x5mm 160x95mm
+# input "VENDOR:PRODUCT:DEVICE_NAME" map_from_region 0x4.76mm 254x147.635mm
+bindgesture swipe:3:left workspace next
+bindgesture swipe:3:right workspace prev
+
+# Applications and existing scripts
+bindsym --no-repeat $mod+Return exec $term
+bindsym --no-repeat $mod+e exec $term -e yazi
+bindsym --no-repeat $mod+b exec firefox
+bindsym --no-repeat $mod+d exec $menu
+bindsym --no-repeat $mod+c exec mathcanvas
+bindsym --no-repeat $mod+n exec $term -e $scripts/open_mathcanvas.sh
+bindsym --no-repeat $mod+o exec $term -e $scripts/open_pdf.sh
+bindsym --no-repeat $mod+m exec $term --app-id=study_timer -w 900x900 python3 "$HOME/.local/bin/scripts/study.py"
+bindsym --no-repeat $mod+t exec $term --app-id=scratchpad_notes -w 900x900 nvim ~/.cache/todoscratch/$(date +%Y-%m-%d).md
+bindsym --no-repeat $mod+y exec $scripts/tablet-profile.sh toggle
+# bindsym --no-repeat $mod+w exec pkill -x waybar || waybar
+
+# Windows
+bindsym --no-repeat $mod+q kill
+bindsym --no-repeat $mod+Shift+q exec swaynag -t warning -m 'Exit Sway?' -B 'Exit' 'swaymsg exit'
+bindsym --no-repeat $mod+v floating toggle
+bindsym --no-repeat $mod+f fullscreen toggle
+bindsym --no-repeat $mod+u splith
+bindsym --no-repeat $mod+i splitv
+bindsym --no-repeat $mod+Shift+u split none
+bindsym --no-repeat $mod+Shift+c reload
+
+# Directional focus
+bindsym $mod+Left focus left
+bindsym $mod+Right focus right
+bindsym $mod+Up focus up
+bindsym $mod+Down focus down
+bindsym $mod+h focus left
+bindsym $mod+l focus right
+bindsym $mod+k focus up
+bindsym $mod+j focus down
+bindsym $mod+a focus parent
+# Native tree-aware moves rather than exact Hyprland swaps.
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+j move down
+
+# Workspaces
+bindsym --no-repeat $mod+1 workspace number 1
+bindsym --no-repeat $mod+2 workspace number 2
+bindsym --no-repeat $mod+3 workspace number 3
+bindsym --no-repeat $mod+4 workspace number 4
+bindsym --no-repeat $mod+5 workspace number 5
+bindsym --no-repeat $mod+6 workspace number 6
+bindsym --no-repeat $mod+7 workspace number 7
+bindsym --no-repeat $mod+8 workspace number 8
+bindsym --no-repeat $mod+9 workspace number 9
+bindsym --no-repeat $mod+0 workspace number 10
+
+bindsym --no-repeat $mod+Shift+1 move container to workspace number 1
+bindsym --no-repeat $mod+Shift+2 move container to workspace number 2
+bindsym --no-repeat $mod+Shift+3 move container to workspace number 3
+bindsym --no-repeat $mod+Shift+4 move container to workspace number 4
+bindsym --no-repeat $mod+Shift+5 move container to workspace number 5
+bindsym --no-repeat $mod+Shift+6 move container to workspace number 6
+bindsym --no-repeat $mod+Shift+7 move container to workspace number 7
+bindsym --no-repeat $mod+Shift+8 move container to workspace number 8
+bindsym --no-repeat $mod+Shift+9 move container to workspace number 9
+bindsym --no-repeat $mod+Shift+0 move container to workspace number 10
+# Cycle existing workspaces on the focused output (no new workspace created).
+bindsym --whole-window $mod+button5 workspace next_on_output
+bindsym --whole-window $mod+button4 workspace prev_on_output
+# Sway's scratchpad hides/shows floating windows individually.
+bindsym --no-repeat $mod+s scratchpad show
+bindsym --no-repeat $mod+Shift+s move scratchpad
+
+# Multimedia / brightness (5% increments; Super for 1%)
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked --no-repeat XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked --no-repeat XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym --locked --no-repeat XF86AudioNext exec playerctl next
+bindsym --locked --no-repeat XF86AudioPause exec playerctl play-pause
+bindsym --locked --no-repeat XF86AudioPlay exec playerctl play-pause
+bindsym --locked --no-repeat XF86AudioPrev exec playerctl previous
+bindsym --no-repeat $mod+XF86AudioRaiseVolume exec wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 1%+
+bindsym --no-repeat $mod+XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-
+bindsym --no-repeat $mod+XF86MonBrightnessUp exec brightnessctl set 1%+
+bindsym --no-repeat $mod+XF86MonBrightnessDown exec brightnessctl set 1%-
+
+# Screenshots
+bindsym --no-repeat Print exec grim -g "$(slurp -d)" - | wl-copy
+bindsym --no-repeat $mod+F12 exec grim -g "$(slurp -d)" - | wl-copy
+
+# Floating windows
+for_window [app_id="^scratchpad_notes$"] floating enable, resize set width 900 px height 900 px, move position center
+for_window [app_id="^study_timer$"] floating enable, resize set width 900 px height 900 px, move position center
+# Hyprland-only maximize suppression, XWayland drag workaround, and
+# hyprland-run placement are intentionally not copied.
