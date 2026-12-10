@@ -1,4 +1,6 @@
 [mgr]
 prepend_keymap = [
-    { on = "T", run = "shell --orphan 'foot -D %d'", desc = "Open terminal in current dir" }
+    { on = "T", run = "shell --orphan 'foot -D %d'", desc = "Open terminal in current dir" },
+	{ on = "f", run = "lua -- JumpLabels.start()", desc = "Jump to visible line" },
 ]
+

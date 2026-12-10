@@ -3,11 +3,21 @@ sort_dir_first = true
 sort_reverse = false
 sort_by = "natural"
 
-[[opener.rnote]]
-run = '''sh -c 'if gapplication action com.github.flxzt.rnote new-window 2>/dev/null; then sleep 0.05; fi; rnote "$@"' -- %s'''
+[[opener.mathcanvas]]
+run = "mathcanvas %s1"
 orphan = true
 for = "unix"
+desc = "Open in mathcanvas"
 
-[[open.prepend_rules]]
-url = "*.rnote"
-use = "rnote"
+[[opener.minipdf]]
+run = "minipdf %s1"
+orphan = true
+for = "unix"
+desc = "Open in minipdf"
+
+
+[open]
+prepend_rules = [
+	{ url = "*.mathcanvas", use = "mathcanvas" },
+	{ url = "*.pdf",		use = "minipdf" },
+]
