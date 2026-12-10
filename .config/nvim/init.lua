@@ -67,7 +67,7 @@ local todo = require("todos")
 
 vim.pack.add({
 	{ src = "https://github.com/nvim-mini/mini.nvim" },
-	{ src = "https://github.com/Julian/lean.nvim" },
+	-- { src = "https://github.com/Julian/lean.nvim" },
 })
 require("mini.icons").setup()
 require("mini.ai").setup()
