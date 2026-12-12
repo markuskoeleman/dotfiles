@@ -182,7 +182,12 @@ map("n", "<leader>to", function()
 		print("Failed to open file, File is not a typst file")
 		return
 	end
-	vim.ui.open(output)
+	vim.fn.jobstart({ "minipdf", output }, {
+		detach = true,
+		stdin = "null",
+		stdout = "null",
+		stderr = "null",
+	})
 end)
 
 map("n", "<C-p>", function()
