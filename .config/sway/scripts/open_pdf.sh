@@ -15,4 +15,3 @@ if [[ -z $selected ]]; then
 fi
 
 minipdf "$selected" --bold --invert
-
