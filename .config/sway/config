@@ -80,7 +80,8 @@ bindsym --no-repeat $mod+d exec $menu
 bindsym --no-repeat $mod+c exec mathcanvas
 bindsym --no-repeat $mod+n exec $term -e $scripts/open_mathcanvas.sh
 bindsym --no-repeat $mod+o exec $term -e $scripts/open_pdf.sh
-bindsym --no-repeat $mod+m exec $term --app-id=study_timer -w 900x900 python3 "$HOME/.local/bin/scripts/study.py"
+bindsym --no-repeat $mod+m exec $term --app-id=study_timer -w 900x900 python3 $scripts/study.py
+bindsym --no-repeat $mod+Shift+m exec python3 $scripts/study.py --stop
 bindsym --no-repeat $mod+t exec $term --app-id=scratchpad_notes -w 900x900 nvim ~/.cache/todoscratch/$(date +%Y-%m-%d).md
 bindsym --no-repeat $mod+y exec $scripts/tablet-profile.sh toggle
 # bindsym --no-repeat $mod+w exec pkill -x waybar || waybar
