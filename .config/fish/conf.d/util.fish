@@ -6,10 +6,6 @@ function rm --wraps=trash-put --description 'alias rm=trash-put'
     trash-put $argv
 end
 
-function tu --wraps=uni_tasks.py --description 'alias tu=uni_tasks.py'
-    uni_tasks.py $argv
-end
-
 function tt --wraps=taskwarrior-tui --description 'alias tt=taskwarrior-tui'
     taskwarrior-tui $argv
 end

@@ -75,17 +75,19 @@ bindgesture swipe:3:right workspace prev
 
 # Applications and existing scripts
 bindsym --no-repeat $mod+Return exec $term
-bindsym --no-repeat $mod+e exec $term -e yazi
+bindsym --no-repeat $mod+e exec $term -e yai
 bindsym --no-repeat $mod+b exec firefox
 bindsym --no-repeat $mod+d exec $menu
 bindsym --no-repeat $mod+c exec mathcanvas
 bindsym --no-repeat $mod+n exec $term -e $scripts/open_mathcanvas.sh
 bindsym --no-repeat $mod+o exec $term -e $scripts/open_pdf.sh
 bindsym --no-repeat $mod+w exec $term --app-id=study_timer -w 900x900 python3 $apps/study.py
-bindsym --no-repeat $mod+Shift+w exec python3 $scripts/study.py --stop
+bindsym --no-repeat $mod+Shift+w exec python3 $apps/study.py --stop
 bindsym --no-repeat $mod+t exec $term --app-id=scratchpad_notes -w 900x900 nvim ~/.cache/todoscratch/$(date +%Y-%m-%d).md
 bindsym --no-repeat $mod+Shift+t exec $term --app-id=scratchpad_notes -w 900x900 nvim ~/.local/share/workflow-ideas.md
 bindsym --no-repeat $mod+y exec $scripts/tablet-profile.sh toggle
+
+bindsym --no-repeat $mod+m exec $term --app-id=prep nvim ~/.local/share/prep/preparation.md
 
 # using fish -c to make sure it reads the enviroment variables
 bindsym --no-repeat $mod+Shift+m exec $term --app-id=uni_tasks fish -c 'exec $apps/uni_tasks/uni_tasks.py --auto-sync'
@@ -174,4 +176,5 @@ bindsym --no-repeat $mod+F12 exec grim -g "$(slurp -d)" - | wl-copy
 # Floating windows
 for_window [app_id="^scratchpad_notes$"] floating enable, resize set width 900 px height 900 px, move position center
 for_window [app_id="^study_timer$"] floating enable, resize set width 900 px height 900 px, move position center
-for_window [app_id="^uni_tasks$"] floating enable, resize set width 1600 px height 1200 px, move position center
+for_window [app_id="^uni_tasks$"] floating enable, resize set width 1600 px height 1000 px, move position center
+for_window [app_id="^prep$"] floating enable, resize set width 900 px height 1000 px, move position center
