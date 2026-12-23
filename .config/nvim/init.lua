@@ -60,6 +60,9 @@ end
 map("i", "<C-j>", "<Down>", { desc = "Next completion item" })
 map("i", "<C-k>", "<Up>", { desc = "Previous completion item" })
 
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
 -- Custom plugins
 local jump = require("jump")
 local term = require("terminal")
@@ -67,7 +70,6 @@ local todo = require("todos")
 
 vim.pack.add({
 	{ src = "https://github.com/nvim-mini/mini.nvim" },
-	-- { src = "https://github.com/Julian/lean.nvim" },
 })
 require("mini.icons").setup()
 require("mini.ai").setup()
@@ -79,17 +81,12 @@ require("mini.pick").setup({
 		move_up = "<C-k>",
 	},
 })
-require("mini.files").setup({
-	mappings = {
-		go_in_plus = "<CR>"
-	},
-})
 
 vim.lsp.enable({
 	"lua_ls",
 	"clangd",
 	"rust_analyzer",
-	"pyright",
+	"ty",
 	"tinymist",
 	"zls",
 })
@@ -118,7 +115,7 @@ vim.opt.completeopt = {
 }
 vim.opt.autocomplete = true
 
-vim.cmd.colorscheme("custom-theme")
+vim.cmd.colorscheme("clarity")
 
 -- Make JumpLabel stand out and always the same
 vim.api.nvim_set_hl(0, "JumpLabel", { bg = "#CC0066", fg = "#FFFFFF" })
@@ -167,8 +164,6 @@ map("n", "<leader>st", function()
 	require("mini.extra").pickers.explorer({ cwd = "/home/markus/.cache/todoscratch" })
 end)
 
-map("n", "<leader>e", require("mini.files").open)
-
 map({ "n", "t" }, "<C-;>", term.toggle_term)
 
 map("n", "<leader>to", function()
@@ -207,3 +202,25 @@ map("n", "<leader>c", todo.carry_tasks, {
 
 -- making current file executable
 vim.api.nvim_create_user_command("Chmod", "!chmod +x %", {})
+
+
+vim.keymap.set("n", "<leader>e", function()
+  require("yazi").open()
+end, {
+  desc = "Open Yazi",
+})
+
+vim.g.loaded_nvim_dir_plugin = 1
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "directory",
+  callback = function(args)
+    local path = vim.api.nvim_buf_get_name(args.buf)
+
+    vim.schedule(function()
+      vim.cmd.enew()
+      vim.api.nvim_buf_delete(args.buf, { force = true })
+      require("yazi").open(path)
+    end)
+  end,
+})
