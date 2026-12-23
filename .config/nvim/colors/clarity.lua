@@ -11,10 +11,10 @@ local colors = {
   surface = '#202020',
   math_bg = '#242424',
   raised = '#292929',
-  selection = '#383838',
-  border = '#3A3A3A',
+  selection = '#424242',
+  border = '#484848',
 
-  muted = '#777777',
+  muted = '#888888',
   ui_dim = '#888888',
   fg = '#D4D4D4',
 
