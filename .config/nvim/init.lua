@@ -171,9 +171,9 @@ map("n", "<leader>to", function()
 	local filename = vim.fs.basename(filepath)
 	local dir = vim.fs.dirname(filepath)
 	local dirname = vim.fs.basename(dir)
-	local output = dir .. '/' .. dirname .. '-' .. string.gsub(filename, ".typ", ".pdf")
+	local output = dir .. '/' .. dirname .. '-' .. string.gsub(filename, "%.typ$", ".pdf")
 
-	if not string.find(filename, ".typ") then
+	if not string.find(filename, "%.typ$") then
 		print("Failed to open file, File is not a typst file")
 		return
 	end
