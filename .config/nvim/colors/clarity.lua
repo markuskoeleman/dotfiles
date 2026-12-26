@@ -1,53 +1,53 @@
 vim.opt.background = 'dark'
 vim.cmd('highlight clear')
 if vim.fn.exists('syntax_on') == 1 then
-  vim.cmd('syntax reset')
+	vim.cmd('syntax reset')
 end
 vim.g.colors_name = 'clarity'
 
 -- Palette
 local colors = {
-  bg = '#181818',
-  surface = '#202020',
-  math_bg = '#242424',
-  raised = '#292929',
-  selection = '#424242',
-  border = '#484848',
+	bg = '#181818',
+	surface = '#202020',
+	math_bg = '#242424',
+	raised = '#292929',
+	selection = '#424242',
+	border = '#484848',
 
-  muted = '#888888',
-  ui_dim = '#888888',
-  fg = '#D4D4D4',
+	muted = '#888888',
+	ui_dim = '#888888',
+	fg = '#D4D4D4',
 
-  definition = '#FFD166',
-  binding = '#72B7FF',
-  literal = '#95E68C',
-  comment = '#DF9BFF',
+	definition = '#FFD166',
+	binding = '#72B7FF',
+	literal = '#95E68C',
+	comment = '#DF9BFF',
 
-  error = '#FF737A',
-  warning = '#FFD166',
-  info = '#72B7FF',
-  hint = '#888888',
+	error = '#FF737A',
+	warning = '#FFD166',
+	info = '#72B7FF',
+	hint = '#888888',
 
-  added = '#95E68C',
-  changed = '#72B7FF',
-  removed = '#FF737A',
+	added = '#95E68C',
+	changed = '#72B7FF',
+	removed = '#FF737A',
 
-  search = '#5B4926',
-  diff_add = '#243524',
-  diff_change = '#26313D',
-  diff_delete = '#382527',
-  diff_text = '#394B60',
+	search = '#5B4926',
+	diff_add = '#243524',
+	diff_change = '#26313D',
+	diff_delete = '#382527',
+	diff_text = '#394B60',
 }
 
 local function highlight(name, style)
-  vim.api.nvim_set_hl(0, name, style)
+	vim.api.nvim_set_hl(0, name, style)
 end
 
 local function link(target, groups)
-  local style = { link = target }
-  for name in groups:gmatch('%S+') do
-    highlight(name, style)
-  end
+	local style = { link = target }
+	for name in groups:gmatch('%S+') do
+		highlight(name, style)
+	end
 end
 
 -- Syntax roles
@@ -228,7 +228,7 @@ local neutral_types = [[
 ]]
 
 for token in neutral_types:gmatch('%S+') do
-  highlight('@lsp.type.' .. token, {})
+	highlight('@lsp.type.' .. token, {})
 end
 
 link('ClarityLiteral', [[
@@ -240,12 +240,12 @@ link('ClarityComment', '@lsp.type.comment')
 highlight('@lsp.mod.deprecated', { strikethrough = true })
 
 local function declarations(target, tokens, language)
-  local suffix = language and '.' .. language or ''
-  for token in tokens:gmatch('%S+') do
-    local prefix = '@lsp.typemod.' .. token
-    highlight(prefix .. '.definition' .. suffix, { link = target })
-    highlight(prefix .. '.declaration' .. suffix, { link = target })
-  end
+	local suffix = language and '.' .. language or ''
+	for token in tokens:gmatch('%S+') do
+		local prefix = '@lsp.typemod.' .. token
+		highlight(prefix .. '.definition' .. suffix, { link = target })
+		highlight(prefix .. '.declaration' .. suffix, { link = target })
+	end
 end
 
 declarations('ClarityDefinition', [[
@@ -259,21 +259,21 @@ declarations('ClarityDefinition', 'operator', 'cpp')
 
 -- Diagnostics
 local severities = {
-  Error = colors.error,
-  Warn = colors.warning,
-  Info = colors.info,
-  Hint = colors.hint,
-  Ok = colors.added,
+	Error = colors.error,
+	Warn = colors.warning,
+	Info = colors.info,
+	Hint = colors.hint,
+	Ok = colors.added,
 }
 
 for severity, color in pairs(severities) do
-  local style = { fg = color }
-  highlight('Diagnostic' .. severity, style)
-  highlight('DiagnosticSign' .. severity, style)
-  highlight('DiagnosticVirtualText' .. severity, style)
-  highlight('DiagnosticVirtualLines' .. severity, style)
-  highlight('DiagnosticFloating' .. severity, style)
-  highlight('DiagnosticUnderline' .. severity, { undercurl = true, sp = color })
+	local style = { fg = color }
+	highlight('Diagnostic' .. severity, style)
+	highlight('DiagnosticSign' .. severity, style)
+	highlight('DiagnosticVirtualText' .. severity, style)
+	highlight('DiagnosticVirtualLines' .. severity, style)
+	highlight('DiagnosticFloating' .. severity, style)
+	highlight('DiagnosticUnderline' .. severity, { undercurl = true, sp = color })
 end
 
 -- LSP references and hints

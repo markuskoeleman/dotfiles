@@ -24,8 +24,8 @@ vim.o.timeoutlen = 1000
 vim.o.splitright = true
 vim.o.splitbelow = true
 
-vim.o.list = true
-vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+-- vim.o.list = true
+-- vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 -- Preview substitutions live, as you type!
 vim.o.inccommand = 'split'
@@ -132,7 +132,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 map('n', 'gd', vim.lsp.buf.definition, { desc = "LSP Goto Definition" })
 
 map({ "n", "x" }, "f", jump.start, { desc = "Jump to text", })
-map("o", "r", jump.remote, { desc = "remote jump action"})
+map("o", "r", jump.remote, { desc = "remote jump action" })
 
 -- lsp
 map("n", "<leader>q", vim.diagnostic.setqflist)
@@ -186,14 +186,14 @@ map("n", "<leader>to", function()
 end)
 
 map("n", "<C-p>", function()
-    vim.fn.jobstart({
-        "chromium",
-        "--app=http://127.0.0.1:23635",
-    }, {
-        detach = true,
-        stdout = "null",
-        stderr = "null",
-    })
+	vim.fn.jobstart({
+		"chromium",
+		"--app=http://127.0.0.1:23635",
+	}, {
+		detach = true,
+		stdout = "null",
+		stderr = "null",
+	})
 end, { desc = "Open Typst preview" })
 
 map("n", "<leader>c", todo.carry_tasks, {
@@ -205,22 +205,22 @@ vim.api.nvim_create_user_command("Chmod", "!chmod +x %", {})
 
 
 vim.keymap.set("n", "<leader>e", function()
-  require("yazi").open()
+	require("yazi").open()
 end, {
-  desc = "Open Yazi",
+	desc = "Open Yazi",
 })
 
 vim.g.loaded_nvim_dir_plugin = 1
 
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = "directory",
-  callback = function(args)
-    local path = vim.api.nvim_buf_get_name(args.buf)
+	pattern = "directory",
+	callback = function(args)
+		local path = vim.api.nvim_buf_get_name(args.buf)
 
-    vim.schedule(function()
-      vim.cmd.enew()
-      vim.api.nvim_buf_delete(args.buf, { force = true })
-      require("yazi").open(path)
-    end)
-  end,
+		vim.schedule(function()
+			vim.cmd.enew()
+			vim.api.nvim_buf_delete(args.buf, { force = true })
+			require("yazi").open(path)
+		end)
+	end,
 })
