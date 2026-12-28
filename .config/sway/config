@@ -180,3 +180,7 @@ bindsym --no-repeat $mod+F12 exec grim -g "$(slurp -d)" - | wl-copy
 
 # Floating windows
 for_window [app_id="^overlay-tui"] floating enable, move position center
+
+# Portable monitor management
+bindsym --no-repeat $mod+comma exec $scripts/display-layout.sh swap
+bindsym --no-repeat $mod+Shift+comma exec $scripts/display-layout.sh rotate
