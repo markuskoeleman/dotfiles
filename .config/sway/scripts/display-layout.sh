@@ -12,6 +12,8 @@ esac
 # Change to 270 if that matches the physical stand orientation better.
 portrait=90
 laptop_name=eDP-1
+# Vertical alignment relative to the laptop: top, center, or bottom.
+alignment=bottom
 
 notify() {
     if command -v notify-send >/dev/null 2>&1; then
@@ -58,6 +60,7 @@ EOF
 
 next=$transform
 width=$pw
+height=$ph
 
 if [ "$action" = rotate ]; then
     case "$transform" in
@@ -71,12 +74,13 @@ if [ "$action" = rotate ]; then
     esac
     # A quarter turn exchanges logical width and height at the same scale.
     width=$ph
+    height=$pw
 fi
 
 if [ -n "$laptop" ]; then
     geometry=$(printf '%s\n' "$laptop" |
-        jq -r '.rect | [.x,.width] | @tsv')
-    read -r lx lw <<EOF
+        jq -r '.rect | [.x,.width,.height] | @tsv')
+    read -r lx lw lh <<EOF
 $geometry
 EOF
 
@@ -85,13 +89,35 @@ EOF
         case "$side" in left) side=right ;; right) side=left ;; esac
     fi
 
-    # Anchor the laptop explicitly, rather than relying on auto placement.
-    # Both displays are aligned along their top edge.
+    # Calculate the portable's position relative to the laptop.
+    # Keep the horizontal edges adjacent, with configurable vertical alignment.
     case "$side" in
         left)  x=$((-width)) ;;
         right) x=$lw ;;
     esac
-    command="output \"$laptop_name\" pos 0 0; output \"$name\" transform $next pos $x 0"
+    case "$alignment" in
+        top)    y=0 ;;
+        center) y=$(( (lh - height) / 2 )) ;;
+        bottom) y=$((lh - height)) ;;
+        *)
+            notify "Invalid display alignment: $alignment"
+            exit 1
+            ;;
+    esac
+    # Translate the entire arrangement into non-negative layout coordinates.
+    # The relative positions are unchanged, avoiding application issues with
+    # negative global coordinates. Explicitly position both outputs.
+    laptop_x=0
+    laptop_y=0
+    if [ "$x" -lt 0 ]; then
+        laptop_x=$((-x))
+        x=0
+    fi
+    if [ "$y" -lt 0 ]; then
+        laptop_y=$((-y))
+        y=0
+    fi
+    command="output \"$laptop_name\" pos $laptop_x $laptop_y; output \"$name\" transform $next pos $x $y"
     location="$side of laptop"
 else
     # Rotation is also usable when the Z1RC is the only active display.
