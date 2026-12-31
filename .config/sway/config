@@ -45,13 +45,6 @@ focus_follows_mouse yes
 mouse_warping none
 floating_modifier $mod normal
 
-# might be interesting
-# bar {
-#     mode hide
-#     modifier Mod4
-#     position bottom
-# }
-
 # Input
 input type:keyboard {
     xkb_layout us
@@ -184,3 +177,11 @@ for_window [app_id="^overlay-tui"] floating enable, move position center
 # Portable monitor management
 bindsym --no-repeat $mod+comma exec $scripts/display-layout.sh swap
 bindsym --no-repeat $mod+Shift+comma exec $scripts/display-layout.sh rotate
+
+# Analysis flashcards
+for_window [app_id="^flashcards$"] floating enable, \
+    move position 99 ppt 50 ppt, \
+    move left 650 px, \
+    move up 400 px
+
+bindsym --no-repeat $mod+semicolon exec $term --app-id=flashcards -w 650x800 ~/coding/flashcards/main.py

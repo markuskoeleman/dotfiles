@@ -9,8 +9,8 @@ case "$action" in
     *) echo 'Usage: display-layout.sh swap|rotate' >&2; exit 2 ;;
 esac
 
-# Change to 270 if that matches the physical stand orientation better.
-portrait=90
+# Change to 90 if that matches the physical stand orientation better.
+portrait=270
 laptop_name=eDP-1
 # Vertical alignment relative to the laptop: top, center, or bottom.
 alignment=bottom
